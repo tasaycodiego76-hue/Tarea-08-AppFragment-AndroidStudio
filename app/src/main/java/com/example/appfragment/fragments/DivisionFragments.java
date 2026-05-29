@@ -42,9 +42,14 @@ public class DivisionFragments extends Fragment {
             double n2 = Double.parseDouble(s2);
 
             if (n2 == 0) {
-                tvResultado.setText("Error: no se divide entre 0");
+                tvResultado.setText("No se puede dividir entre 0");
+                return;
+            }
+            double resultado = n1 / n2;
+            if (resultado % 1 == 0) {
+                tvResultado.setText("Resultado: " + (int) resultado);
             } else {
-                tvResultado.setText("Resultado: " + (int)(n1 / n2));
+                tvResultado.setText("Resultado: " + resultado);
             }
         });
 
